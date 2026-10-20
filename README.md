@@ -5,9 +5,9 @@ Robot móvil diseñado, montado y programado desde cero en la asignatura de **Ro
 Incluye además la programación de un brazo robótico industrial (Dobot Magician) en lenguaje ACL.
 
 <p align="center">
-  <img src="media/siguelineas.gif" width="260" alt="Robot recorriendo el circuito siguelíneas">
+  <img src="siguelineas.gif" width="260" alt="Robot recorriendo el circuito siguelíneas">
   &nbsp;&nbsp;
-  <img src="media/torneo_globo.gif" width="260" alt="Robot detectando y reventando el globo">
+  <img src="torneo_globo.gif" width="260" alt="Robot detectando y reventando el globo">
 </p>
 <p align="center"><em>Izquierda: prueba siguelíneas. Derecha: prueba de torneo (detección y explosión del globo).</em></p>
 
@@ -24,20 +24,20 @@ Incluye además la programación de un brazo robótico industrial (Dobot Magicia
 | 2 × powerbank | Alimentación de la Raspberry y de motores/sensores |
 
 <p align="center">
-  <img src="media/robot_frontal.jpg" width="300" alt="Vista frontal del robot">
-  <img src="media/robot_superior.jpg" width="300" alt="Vista superior del robot">
+  <img src="robot_frontal.jpg" width="300" alt="Vista frontal del robot">
+  <img src="robot_superior.jpg" width="300" alt="Vista superior del robot">
 </p>
 
-<p align="center"><img src="media/robots_competicion.jpg" width="500" alt="Robots preparados para la competición"></p>
+<p align="center"><img src="robots_competicion.jpg" width="500" alt="Robots preparados para la competición"></p>
 
 ## Programas
 
 | Archivo | Qué hace |
 |---|---|
-| [`src/movimiento_recto.c`](src/movimiento_recto.c) | Calibración de los servos para que el robot avance en línea recta |
-| [`src/evasion_obstaculos.c`](src/evasion_obstaculos.c) | Avanza y gira para esquivar obstáculos detectados a menos de ~15 cm |
-| [`src/siguelineas.c`](src/siguelineas.c) | Sigue la línea con los CNY70 y se detiene si hay un obstáculo delante |
-| [`src/torneo_globo.c`](src/torneo_globo.c) | Siguelíneas + maniobra de ataque: retrocede, acelera el motor paso a paso y embiste el globo |
+| [`movimiento_recto.c`](movimiento_recto.c) | Calibración de los servos para que el robot avance en línea recta |
+| [`evasion_obstaculos.c`](evasion_obstaculos.c) | Avanza y gira para esquivar obstáculos detectados a menos de ~15 cm |
+| [`siguelineas.c`](siguelineas.c) | Sigue la línea con los CNY70 y se detiene si hay un obstáculo delante |
+| [`torneo_globo.c`](torneo_globo.c) | Siguelíneas + maniobra de ataque: retrocede, acelera el motor paso a paso y embiste el globo |
 
 ### Lógica del siguelíneas
 
@@ -56,7 +56,7 @@ Antes de cada decisión se leen los dos sensores Sharp; si alguno supera el umbr
 
 La respuesta del GP2Y0A41SK0F no es lineal, así que se midió el valor del ADC a distintas distancias para fijar los umbrales:
 
-<p align="center"><img src="media/calibracion_gp2y0a41.png" width="520" alt="Curva de calibración del sensor Sharp"></p>
+<p align="center"><img src="calibracion_gp2y0a41.png" width="520" alt="Curva de calibración del sensor Sharp"></p>
 
 ## Compilar y ejecutar
 
@@ -71,12 +71,12 @@ Pines (numeración wiringPi): servo izquierdo 23, servo derecho 1, motor paso a 
 
 ## Brazo robótico Dobot Magician
 
-Programa en ACL ([`brazo-dobot/transporte_cubo.acl`](brazo-dobot/transporte_cubo.acl)) para que el brazo recoja un cubo y lo deposite en otra posición, usando el laboratorio remoto ReNoLabs de la UCM. Se definen puntos de aproximación y de agarre por separado y se alternan velocidades (30 para traslados, 10 para precisión). Detalles en el [informe](brazo-dobot/informe_dobot.pdf).
+Programa en ACL ([`transporte_cubo.acl`](transporte_cubo.acl)) para que el brazo recoja un cubo y lo deposite en otra posición, usando el laboratorio remoto ReNoLabs de la UCM. Se definen puntos de aproximación y de agarre por separado y se alternan velocidades (30 para traslados, 10 para precisión). Detalles en el [informe](informe_dobot.pdf).
 
 ## Documentación
 
-- [Informe de la práctica de sensores](docs/informe_sensores.pdf): interruptor con pull-down, LDR, ultrasonidos HC-SR04, CNY70 y GP2Y0A41SK0F con el MCP3008.
-- [Informe de la práctica del Dobot](brazo-dobot/informe_dobot.pdf).
+- [Informe de la práctica de sensores](informe_sensores.pdf): interruptor con pull-down, LDR, ultrasonidos HC-SR04, CNY70 y GP2Y0A41SK0F con el MCP3008.
+- [Informe de la práctica del Dobot](informe_dobot.pdf).
 
 ## Autores
 

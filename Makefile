@@ -2,12 +2,12 @@
 CC      = gcc
 CFLAGS  = -Wall -O2
 LDLIBS  = -lwiringPi -lpthread
-SRC     = $(wildcard src/*.c)
-BIN     = $(patsubst src/%.c,bin/%,$(SRC))
+SRC     = $(wildcard *.c)
+BIN     = $(patsubst %.c,bin/%,$(SRC))
 
 all: $(BIN)
 
-bin/%: src/%.c | bin
+bin/%: %.c | bin
 	$(CC) $(CFLAGS) $< -o $@ $(LDLIBS)
 
 bin:
