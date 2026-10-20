@@ -1,0 +1,28 @@
+; Transporte de un cubo con el brazo Dobot Magician (lenguaje ACL, laboratorio remoto ReNoLabs - UCM)
+; Tarea asignada (grupo 09): llevar el cubo desde la base amarilla hasta el destino.
+; Velocidad 30 para traslados, 10 para aproximaciones de precisión.
+
+SETPVC PINIC    = [269.00,   1.00,  -40.00,   1.00]   ; punto de seguridad (base naranja)
+SETPVC PAZUL    = [174.00, 164.00,  -40.00,  23.00]   ; sobre la pieza
+SETPVC PAZULSEG = [174.00, 164.00, -117.00,  23.00]   ; posición de agarre
+SETPVC PROJA    = [ 62.00, 268.00,  -40.00, 137.00]   ; sobre el destino
+SETPVC PROJASEG = [ 62.00, 268.00, -114.00, 137.00]   ; posición de depósito
+
+SPEED 30
+MOVED PINIC
+OPEN
+MOVED PAZUL
+SPEED 10
+MOVED PAZULSEG
+DELAY 1000
+CLOSE
+MOVED PAZUL
+SPEED 30
+MOVED PROJA
+SPEED 10
+MOVED PROJASEG
+DELAY 1000
+OPEN
+MOVED PROJA
+SPEED 30
+MOVED PINIC
