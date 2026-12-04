@@ -80,6 +80,6 @@ Programa en ACL ([`transporte_cubo.acl`](transporte_cubo.acl)) para que el brazo
 
 ## Autores
 
-Sergio García Varona y Adrián Conejero Bandera.
+Sergio García Varona ([@sgv1138](https://github.com/sgv1138)) y Adrián Conejero Bandera ([@adrianconejero](https://github.com/adrianconejero)).
 
 Licencia [MIT](LICENSE).
